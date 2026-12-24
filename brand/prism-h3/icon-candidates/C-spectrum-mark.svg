@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">PRISM H3 无底板图标候选</title>
+  <desc id="desc">透明背景上的青色、玫红与亮黄色三面棱镜</desc>
+  <path d="M512 112 132 832H892L512 112Z" fill="none" stroke="#FFFFFF" stroke-width="92" stroke-linejoin="round"/>
+  <path d="M512 112 132 832H892L512 112Z" fill="none" stroke="#17205D" stroke-width="50" stroke-linejoin="round"/>
+  <path d="M512 112 132 832 512 570Z" fill="#42E8E0"/>
+  <path d="M512 112 892 832 512 570Z" fill="#FF4F81"/>
+  <path d="M132 832 512 570 892 832Z" fill="#FFD84D"/>
+  <path d="M512 112 132 832H892L512 112Z" fill="none" stroke="#17205D" stroke-width="50" stroke-linejoin="round"/>
+  <path d="M512 112V570M132 832 512 570 892 832" fill="none" stroke="#17205D" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

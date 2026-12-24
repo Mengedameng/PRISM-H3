@@ -1,0 +1,147 @@
+﻿{
+  "schema_version": 1,
+  "catalog_id": "PRISM-H3-UNIFIED-2026-08-14-v14",
+  "frontend_version": "0.4.30",
+  "components": [
+    {
+      "id": "model-fl2va-native",
+      "payload_id": "model-fl2va-native",
+      "display_name": "FL2VA Native INT8 基础模型",
+      "required": true,
+      "installed_bytes": 20970379616,
+      "archive_first": "PRISM-H3_Unified-Model-FL2VA-Native_2026-08-08_v01_candidate.7z.001",
+      "files": [
+        { "name": "PRISM-H3_Unified-Model-FL2VA-Native_2026-08-08_v01_candidate.7z.001", "aliases": ["01_PRISM-H3_Unified-Model-FL2VA-Native_2026-08-08_v01_candidate.7z.001"], "bytes": 8589934592, "sha256": "98A26E35A8DE0926549BECDB992BFEAB6609E67B1E8D3E969713DF5C1085CBB4" },
+        { "name": "PRISM-H3_Unified-Model-FL2VA-Native_2026-08-08_v01_candidate.7z.002", "aliases": ["01_PRISM-H3_Unified-Model-FL2VA-Native_2026-08-08_v01_candidate.7z.002"], "bytes": 8589934592, "sha256": "1607CC14EEEBEC94C1978C995AC54BF60271530F5FA1DB44C7AF0D031CE5ACCE" },
+        { "name": "PRISM-H3_Unified-Model-FL2VA-Native_2026-08-08_v01_candidate.7z.003", "aliases": ["01_PRISM-H3_Unified-Model-FL2VA-Native_2026-08-08_v01_candidate.7z.003"], "bytes": 3790511427, "sha256": "324D12D08FAA39BAC3F4E070A4C5A4F9E086DCD0E70C71A4123B5376216AB1D1" }
+      ]
+    },
+    {
+      "id": "model-text-encoder-nvfp4",
+      "payload_id": "model-text-encoder-nvfp4",
+      "display_name": "Qwen3VL NVFP4 文本编码器",
+      "required": true,
+      "installed_bytes": 15687142551,
+      "archive_first": "PRISM-H3_Unified-Model-TextEncoder-NVFP4_2026-08-08_v01_candidate.7z.001",
+      "files": [
+        { "name": "PRISM-H3_Unified-Model-TextEncoder-NVFP4_2026-08-08_v01_candidate.7z.001", "aliases": ["02_PRISM-H3_Unified-Model-TextEncoder-NVFP4_2026-08-08_v01_candidate.7z.001"], "bytes": 8589934592, "sha256": "78D907EF8A538B4BA302BF45CE0ACB085736C9DDBBCB4595A82CF64D044DEAC7" },
+        { "name": "PRISM-H3_Unified-Model-TextEncoder-NVFP4_2026-08-08_v01_candidate.7z.002", "aliases": ["02_PRISM-H3_Unified-Model-TextEncoder-NVFP4_2026-08-08_v01_candidate.7z.002"], "bytes": 7097208945, "sha256": "152F28861FD90A9D5E0D26724A83DF36D01908976A24543FC77CA6164FE6239B" }
+      ]
+    },
+    {
+      "id": "model-video-vae-fp16",
+      "payload_id": "model-video-vae-fp16",
+      "display_name": "视频 VAE FP16",
+      "required": true,
+      "installed_bytes": 5207808496,
+      "archive_first": "PRISM-H3_Unified-Model-VideoVAE-FP16_2026-08-08_v01_candidate.7z.001",
+      "files": [
+        { "name": "PRISM-H3_Unified-Model-VideoVAE-FP16_2026-08-08_v01_candidate.7z.001", "aliases": ["03_PRISM-H3_Unified-Model-VideoVAE-FP16_2026-08-08_v01_candidate.7z.001"], "bytes": 5207809444, "sha256": "99AB28FC70F9DA303E6E03FC98720BD4E05B6982A48AE1D4B8AFAC91D747A3BF" }
+      ]
+    },
+    {
+      "id": "model-audio-vae-fp32",
+      "payload_id": "model-audio-vae-fp32",
+      "display_name": "音频 VAE FP32",
+      "required": true,
+      "installed_bytes": 605254808,
+      "archive_first": "PRISM-H3_Unified-Model-AudioVAE-FP32_2026-08-08_v01_candidate.7z.001",
+      "files": [
+        { "name": "PRISM-H3_Unified-Model-AudioVAE-FP32_2026-08-08_v01_candidate.7z.001", "aliases": ["04_PRISM-H3_Unified-Model-AudioVAE-FP32_2026-08-08_v01_candidate.7z.001"], "bytes": 605255756, "sha256": "6A73F7D649A186B04867672E6FA9D7639E0CBD9D49412AF2D4107E141BEEB9E2" }
+      ]
+    },
+    {
+      "id": "runtime-win-cuda13",
+      "payload_id": "unified-runtime-win-cuda13-torch210",
+      "display_name": "Windows CUDA 13 / Torch 2.10 运行时",
+      "required": true,
+      "installed_bytes": 4444150722,
+      "archive_first": "PRISM-H3_Unified-Runtime-Win-CUDA13_2026-08-08_v01_candidate.7z",
+      "files": [
+        { "name": "PRISM-H3_Unified-Runtime-Win-CUDA13_2026-08-08_v01_candidate.7z", "aliases": ["05_PRISM-H3_Unified-Runtime-Win-CUDA13_2026-08-08_v01_candidate.7z"], "bytes": 4459632900, "sha256": "B116F1C373B9556BE9885130C61C42E9E043144D19C2278882F0D6C4577BAD08" }
+      ]
+    },
+    {
+      "id": "acceleration-h3",
+      "payload_id": "unified-acceleration-h3",
+      "display_name": "SageAttention、Spectrum、Turbo 与 Turbo LoRA",
+      "required": false,
+      "default_8gb": true,
+      "default_12gb": true,
+      "installed_bytes": 788496536,
+      "archive_first": "PRISM-H3_Unified-Acceleration-H3_2026-08-08_v01_candidate.7z",
+      "files": [
+        { "name": "PRISM-H3_Unified-Acceleration-H3_2026-08-08_v01_candidate.7z", "aliases": ["06_PRISM-H3_Unified-Acceleration-H3_2026-08-08_v01_candidate.7z"], "bytes": 565901502, "sha256": "220E51D1315FA116F85379D9A31C1743310289EA6B9FBD7ACC2531C25B88C74B" }
+      ]
+    },
+    {
+      "id": "rtx-super-resolution",
+      "payload_id": "unified-rtx-super-resolution",
+      "display_name": "NVIDIA RTX 视频超分",
+      "required": false,
+      "default_8gb": true,
+      "default_12gb": true,
+      "installed_bytes": 832110562,
+      "archive_first": "PRISM-H3_Unified-RTX-SuperResolution_2026-08-09_v01_candidate.7z",
+      "files": [
+        { "name": "PRISM-H3_Unified-RTX-SuperResolution_2026-08-09_v01_candidate.7z", "aliases": ["07_PRISM-H3_Unified-RTX-SuperResolution_2026-08-09_v01_candidate.7z"], "bytes": 420807310, "sha256": "21241D7B3BED75D38BB0C66E1EAEE278468336D9D418A357BA675F1292789D96" }
+      ]
+    },
+    {
+      "id": "ref2va-native",
+      "payload_id": "unified-ref2va-native",
+      "display_name": "Ref2VA Native INT8 扩展模型",
+      "required": false,
+      "default_8gb": false,
+      "default_12gb": true,
+      "installed_bytes": 20970379616,
+      "archive_first": "PRISM-H3_Unified-Ref2VA-Native_2026-08-08_v01_candidate.7z.001",
+      "files": [
+        { "name": "PRISM-H3_Unified-Ref2VA-Native_2026-08-08_v01_candidate.7z.001", "aliases": ["08_PRISM-H3_Unified-Ref2VA-Native_2026-08-08_v01_candidate.7z.001"], "bytes": 8589934592, "sha256": "C6C2E753A61AAD28C663DFB664E3FC849B88A0ABB8B2DE0EADD0CD820A24FC76" },
+        { "name": "PRISM-H3_Unified-Ref2VA-Native_2026-08-08_v01_candidate.7z.002", "aliases": ["08_PRISM-H3_Unified-Ref2VA-Native_2026-08-08_v01_candidate.7z.002"], "bytes": 8589934592, "sha256": "ADCA80BCF911BAEA11D1D4DEE60D9F61E168E73781F973F7AA347D113B49EC99" },
+        { "name": "PRISM-H3_Unified-Ref2VA-Native_2026-08-08_v01_candidate.7z.003", "aliases": ["08_PRISM-H3_Unified-Ref2VA-Native_2026-08-08_v01_candidate.7z.003"], "bytes": 3790511450, "sha256": "334DB98F42A89397B6E54DA01A193EECB23D17255BFB7D70D52C2415B7BA51F8" }
+      ]
+    },
+    {
+      "id": "h3-current-update-20260814",
+      "payload_id": "unified-h3-current-update-20260814",
+      "display_name": "H3 当前节点、续接与加速模型更新",
+      "required": true,
+      "default_8gb": true,
+      "default_12gb": true,
+      "installed_bytes": 4750222290,
+      "archive_first": "PRISM-H3_Unified-H3CurrentUpdate_2026-08-14_v01_candidate.7z.001",
+      "files": [
+        { "name": "PRISM-H3_Unified-H3CurrentUpdate_2026-08-14_v01_candidate.7z.001", "aliases": ["09_PRISM-H3_Unified-H3CurrentUpdate_2026-08-14_v01_candidate.7z.001"], "bytes": 1992294400, "sha256": "AF20009696E7D6D238AFB4C00C84A85D79C049088B42C1F023C625CB32DCFEAC" },
+        { "name": "PRISM-H3_Unified-H3CurrentUpdate_2026-08-14_v01_candidate.7z.002", "aliases": ["09_PRISM-H3_Unified-H3CurrentUpdate_2026-08-14_v01_candidate.7z.002"], "bytes": 1992294400, "sha256": "7D55D54F2D485B4FCA62876C97DFFC27EB6A54AFD18FAED983599CED2F3B3616" },
+        { "name": "PRISM-H3_Unified-H3CurrentUpdate_2026-08-14_v01_candidate.7z.003", "aliases": ["09_PRISM-H3_Unified-H3CurrentUpdate_2026-08-14_v01_candidate.7z.003"], "bytes": 765987872, "sha256": "0D4538BB8A12EA286D8E5070071C7D6E2DE8B56A11F8564EFA6BF7853803C188" }
+      ]
+    },
+    {
+      "id": "herrgotts-h3-infinite-v121",
+      "payload_id": "unified-herrgotts-h3-infinite-v121",
+      "display_name": "Herrgotts H3 Infinite v1.2.1 正式续接组件",
+      "required": false,
+      "default_8gb": true,
+      "default_12gb": true,
+      "installed_bytes": 425257,
+      "archive_first": "PRISM-H3_Unified-Herrgotts-H3-Infinite-v1.2.1_2026-08-16_v01_candidate.7z",
+      "files": [
+        { "name": "PRISM-H3_Unified-Herrgotts-H3-Infinite-v1.2.1_2026-08-16_v01_candidate.7z", "bytes": 71696, "sha256": "AC961367E6DC68532B236F728A9B5ABE2AEEB73E36306C30287A8933F8A29DE6" }
+      ]
+    },
+    {
+      "id": "runtime-python-deps-comfy-kitchen-028",
+      "payload_id": "unified-runtime-python-deps-comfy-kitchen-028",
+      "display_name": "ComfyUI 0.31.1 量化运行依赖修复",
+      "required": true,
+      "default_8gb": true,
+      "default_12gb": true,
+      "installed_bytes": 133375275,
+      "archive_first": "PRISM-H3_Unified-RuntimePythonDeps-ComfyKitchen028_2026-08-14_v01_candidate.7z",
+      "files": [
+        { "name": "PRISM-H3_Unified-RuntimePythonDeps-ComfyKitchen028_2026-08-14_v01_candidate.7z", "aliases": ["11_PRISM-H3_Unified-RuntimePythonDeps-ComfyKitchen028_2026-08-14_v01_candidate.7z"], "bytes": 16246593, "sha256": "EC39B853F82E3F9D207E379E28F4291DEDD01BAD525679517F9374C6A76CEDC6" }
+      ]
+    }
+  ]
+}

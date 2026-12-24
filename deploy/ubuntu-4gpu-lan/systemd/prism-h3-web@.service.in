@@ -1,0 +1,21 @@
+[Unit]
+Description=PRISM H3 Web lane %i
+Requires=prism-h3-comfy@%i.service
+After=network-online.target prism-h3-comfy@%i.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__RUN_USER__
+Group=__RUN_GROUP__
+Environment=PRISM_CONFIG_ROOT=__CONFIG_ROOT__
+ExecStart=__INSTALL_ROOT__/bin/start-prism-lane.sh %i
+Restart=no
+TimeoutStopSec=30
+KillSignal=SIGINT
+LimitNOFILE=1048576
+OOMPolicy=stop
+
+[Install]
+WantedBy=multi-user.target
+

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PRISM H3 本地创作助手 · 独立原型</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">独立测试原型 0.2.2 · 尚未接入正式前端与安装包</p>
+      <h1>PRISM H3 本地创作助手</h1>
+      <p>把一个想法整理成故事、剧本、分镜或经过程序校验的 H3 提示词。所有请求仅发往本机语言模型。</p>
+    </header>
+
+    <section class="panel controls">
+      <input id="task" type="hidden" value="outline">
+      <div class="wide workspace-picker">
+        <span class="control-label">你想做什么？</span>
+        <div class="workspace-tabs" role="tablist" aria-label="创作工具">
+          <button type="button" class="workspace-tab active" data-workspace="creative" role="tab" aria-selected="true">
+            <strong>剧本创作</strong><small>故事概要 · 短剧本 · 分镜</small>
+          </button>
+          <button type="button" class="workspace-tab" data-workspace="h3" role="tab" aria-selected="false">
+            <strong>视频提示词</strong><small>中文草稿 · H3 英文转换</small>
+          </button>
+        </div>
+      </div>
+      <label class="creative-only">当前创作步骤
+        <select id="creative-stage">
+          <option value="outline">第一步：故事概要（从想法开始）</option>
+          <option value="script">第二步：短剧本（从概要继续）</option>
+          <option value="storyboard">第三步：分镜（从剧本继续）</option>
+        </select>
+        <span id="stage-help" class="field-help">把零散想法整理成完整的故事方向。</span>
+      </label>
+      <label class="h3-only hidden">生成方式
+        <select id="mode">
+          <option value="T2VA">文生视频</option>
+          <option value="I2VA">首帧生视频</option>
+          <option value="FL2VA">首尾帧生视频</option>
+          <option value="L2VA">尾帧生视频</option>
+          <option value="Ref2VA">全能参考</option>
+        </select>
+        <span id="mode-help" class="field-help">只根据文字生成完整视频。</span>
+      </label>
+      <label>目标时长（秒）<input id="duration" type="number" min="1" max="300" value="30"></label>
+      <label class="outline-only">创作强度
+        <select id="creativity">
+          <option value="faithful">忠实扩写（默认，不增加重大事件）</option>
+          <option value="balanced">适度创作（只补充连接细节）</option>
+          <option value="free">自由创作（允许增加转折）</option>
+        </select>
+      </label>
+      <label class="h3-only hidden">最后镜头编号<input id="final-shot" type="number" min="1" value="1"></label>
+      <label class="wide"><span id="input-label-text">想法或故事素材</span><textarea id="input" rows="8" placeholder="例如：退休钟表匠发现修好的钟能重放一段被遗忘的声音……"></textarea></label>
+      <label class="wide h3-only hidden">参考素材说明<textarea id="reference-notes" rows="4" placeholder="说明 Picture 1、Picture 2、Video 1 等素材各自用途；不要粘贴隐私或授权信息。"></textarea></label>
+      <label class="wide">本地模型地址<input id="endpoint" value="http://127.0.0.1:8191"></label>
+      <div class="wide action-row">
+        <button id="generate">生成中文提示词</button>
+        <button id="convert" class="secondary h3-only hidden" disabled>转换为 H3 英文格式</button>
+        <span id="status">尚未检查本地模型</span>
+      </div>
+    </section>
+
+    <section class="panel output">
+      <div class="output-title"><h2 id="result-title">结果</h2><button id="copy" class="secondary" disabled>复制当前结果</button></div>
+      <textarea id="draft-editor" class="hidden" rows="20" aria-label="中文提示词草稿"></textarea>
+      <pre id="result">故事概要会以可读形式显示。中文视频提示词会先进入可编辑草稿，只有点击“转换为 H3 英文格式”后才会生成英文提交结构。</pre>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

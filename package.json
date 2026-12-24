@@ -1,0 +1,148 @@
+{
+  "name": "h3-local-console",
+  "version": "0.4.47",
+  "description": "PRISM H3 控制台：本地 AI 视频生成、超分与同步对比工作台",
+  "author": "PRISM H3",
+  "private": true,
+  "main": "electron/main.cjs",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "vinext dev",
+    "build": "vinext build && node scripts/copy-standalone-runtime.mjs",
+    "start": "vinext start",
+    "desktop:dev": "npm run build && node_modules\\electron\\dist\\electron.exe electron/main.cjs",
+    "desktop:build": "npm run build && electron-builder --win --dir",
+    "desktop:pack": "npm run build && electron-builder --win nsis",
+    "test": "npm run build && node --test tests/reference-mentions.test.mjs tests/rendered-html.test.mjs tests/aspect-workflow.test.mjs tests/custom-lora.test.mjs tests/model-switcher.test.mjs tests/next-update-safety.test.mjs tests/windows-launch.test.mjs tests/rtx-upscale.test.mjs tests/face-refine.test.mjs tests/long-video.test.mjs tests/long-second-pass.test.mjs tests/digital-human.test.mjs tests/embedded-frontend-server.test.mjs tests/h3-progress-state.test.mjs tests/h3-progress-broker.test.mjs tests/integration-bridge.test.mjs && npm run test:standalone",
+    "test:standalone": "node scripts/test-standalone-isolated.mjs",
+    "verify:release-pointers": "node scripts/verify-release-pointers.mjs",
+    "verify:release-pointers:hash": "node scripts/verify-release-pointers.mjs --hash",
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next --ignore-pattern release --ignore-pattern .isolated-packaged-test",
+    "db:generate": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "drizzle-orm": "0.45.2",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "ws": "8.18.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.37.1",
+    "@eslint/js": "9.39.4",
+    "@next/eslint-plugin-next": "16.2.6",
+    "@tailwindcss/postcss": "4.2.1",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@types/ws": "8.18.1",
+    "@vitejs/plugin-react": "6.0.2",
+    "@vitejs/plugin-rsc": "0.5.26",
+    "drizzle-kit": "0.31.10",
+    "electron": "43.3.0",
+    "electron-builder": "26.15.3",
+    "eslint": "9.39.4",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "16.4.0",
+    "react-server-dom-webpack": "19.2.6",
+    "tailwindcss": "4.2.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.59.3",
+    "vinext": "1.0.0-beta.2",
+    "vite": "8.0.13",
+    "wrangler": "4.92.0"
+  },
+  "build": {
+    "appId": "com.minimaxh3.localconsole",
+    "productName": "PRISM H3 控制台",
+    "asar": true,
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "!electron/assets/**/*",
+      "package.json"
+    ],
+    "extraFiles": [
+      {
+        "from": "tools/model-switcher",
+        "to": "模型切换工具",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "extraResources": [
+      {
+        "from": "electron/assets",
+        "to": "splash-assets",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "dist",
+        "to": "app-dist",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "docs/manual/PRISM-H3-控制台操作手册-v0.4.47.pdf",
+        "to": "docs/PRISM-H3-控制台操作手册.pdf"
+      },
+      {
+        "from": "docs/manual/PRISM-H3-图文实操教程-v0.4.18.pdf",
+        "to": "docs/PRISM-H3-图文实操教程.pdf"
+      },
+      {
+        "from": "docs/PRISM-H3-无缝长视频四段中文提示词示例-月面温室.txt",
+        "to": "docs/PRISM-H3-无缝长视频四段中文提示词示例-月面温室.txt"
+      },
+      {
+        "from": "tools/digital-human-audio",
+        "to": "digital-human-audio",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "tools/ffmpeg",
+        "to": "ffmpeg",
+        "filter": [
+          "bin/ffmpeg.exe",
+          "bin/ffprobe.exe",
+          "LICENSE.txt",
+          "README.txt"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "dir"
+      ],
+      "executableName": "PRISM H3 控制台",
+      "icon": "build/icon.ico",
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "PRISM H3 控制台",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "artifactName": "PRISM-H3-Console-Setup-${version}.${ext}",
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "type": "module"
+}

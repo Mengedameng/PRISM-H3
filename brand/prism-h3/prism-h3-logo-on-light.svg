@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 440" role="img" aria-labelledby="title desc">
+  <title id="title">PRISM H3 横版 Logo 浅色背景版</title>
+  <desc id="desc">PRISM H3 与本地视频控制台中文字标。</desc>
+  <g transform="translate(26 24) scale(.38)">
+    <rect x="16" y="16" width="992" height="992" rx="220" fill="#0c111a" stroke="#2d3747" stroke-width="10"/>
+    <g transform="translate(48 92) scale(.91 .82)" fill="none" stroke-linecap="round">
+      <path d="M76 512H362" stroke="#fff4e7" stroke-width="46"/>
+      <path d="M640 430L954 278" stroke="#ff5f45" stroke-width="42"/>
+      <path d="M684 512H960" stroke="#9d7bff" stroke-width="42"/>
+      <path d="M640 594L954 746" stroke="#46d7d4" stroke-width="42"/>
+    </g>
+    <path d="M365 222V802L730 512Z" fill="#172130" stroke="#f6efe5" stroke-width="24" stroke-linejoin="round"/>
+    <path d="M380 512H676" fill="none" stroke="#fff3df" stroke-width="17" stroke-linecap="round"/>
+    <circle cx="676" cy="512" r="19" fill="#fff8ee"/>
+  </g>
+  <text x="458" y="230" fill="#111722" font-family="Segoe UI, Arial, sans-serif" font-size="156" font-weight="750" letter-spacing="20">PRISM</text>
+  <text x="1150" y="230" fill="#e64f35" font-family="Segoe UI, Arial, sans-serif" font-size="156" font-weight="750" letter-spacing="6">H3</text>
+  <text x="470" y="320" fill="#606a78" font-family="Microsoft YaHei UI, Microsoft YaHei, sans-serif" font-size="38" font-weight="500" letter-spacing="9">本地视频控制台</text>
+</svg>

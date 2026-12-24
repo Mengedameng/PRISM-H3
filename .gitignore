@@ -1,0 +1,118 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/.vinext/
+/out/
+
+# misc
+.DS_Store
+*.pem
+
+# Owner-only PRISM H3 signing material
+/owner-tools/license/private/
+/owner-tools/license/issued/
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.stdout.log
+*.stderr.log
+.runtime-logs/
+
+# generated Python and machine-local shortcuts
+__pycache__/
+*.py[cod]
+*.lnk
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+/dist/
+/release/
+/release-*/
+/release-candidates/
+/packaging/*
+!/packaging/*.ps1
+!/packaging/installer/
+!/packaging/unified-v14/
+!/packaging/deliverables/
+/packaging/deliverables/*
+!/packaging/deliverables/herrgotts-h3-infinite-v121-20260816/
+/backups/
+/.wrangler/
+/output/
+/outputs/
+/work/
+/.tmp/
+/tmp/
+/.electron-cache/
+/.electron-builder-cache/
+/.npm-cache/
+/deliverables/
+/.isolated-packaged-test/
+/staging/
+/staging-tests/
+/videos/
+
+# Cloud/package artifacts; keep deployment source and examples tracked
+/deploy/compshare-poc/artifacts/
+
+# AI project governance: track durable ledgers and Markdown decisions, not large generated indexes
+/.ai-pm/scans/
+/.ai-pm/indexes/
+/.ai-pm/cleanup-plans/
+/.ai-pm/delete-plans/
+/.ai-pm/governance/*.json
+/.ai-pm/tmp-space-error-zoom.png
+
+# local compiler state
+*.tsbuildinfo
+
+# Local credentials, media, and generated bundles
+/owner-tools/
+*.license
+*.pfx
+*.key
+*.log
+*.safetensors
+*.ckpt
+*.onnx
+*.gguf
+*.pth
+*.pt
+*.7z
+*.7z.*
+*.zip
+*.tgz
+*.exe
+/tools/ffmpeg/bin/
+/tools/arcreel-h3-adapter/dist/
+/tools/arcreel-h3-adapter/config.json
+/deploy/*/artifacts/
+/deploy/*/deliverables/
+/deploy/*/site.env
+/test-assets/**
+!/test-assets/**/
+!/test-assets/**/*.mjs
+!/test-assets/**/*.py
+/.ai-pm/*
+!/.ai-pm/CURRENT_RELEASE_POINTERS.json

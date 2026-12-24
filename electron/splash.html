@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>PRISM H3 控制台</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      html, body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #000;
+      }
+      body {
+        color: #d4d8df;
+        font: 13px/1.5 "Segoe UI", system-ui, sans-serif;
+      }
+      .stage {
+        position: relative;
+        display: grid;
+        width: 100vw;
+        height: 100vh;
+        place-items: center;
+        background: #000;
+      }
+      .video {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #000;
+      }
+      .fallback {
+        width: min(58vh, 52vw, 620px);
+        height: auto;
+        border-radius: 22%;
+        box-shadow: 0 26px 90px rgb(0 0 0 / 72%);
+      }
+      .status {
+        position: absolute;
+        bottom: 24px;
+        left: 50%;
+        margin: 0;
+        color: rgb(210 216 225 / 58%);
+        font-size: 12px;
+        letter-spacing: .08em;
+        text-shadow: 0 1px 12px #000;
+        transform: translateX(-50%);
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <video class="video" autoplay muted playsinline preload="auto"></video>
+      <img class="fallback" alt="PRISM H3" hidden>
+      <p class="status"></p>
+    </main>
+    <script>
+      const params = new URLSearchParams(location.search);
+      const video = document.querySelector(".video");
+      const fallback = document.querySelector(".fallback");
+      const poster = params.get("poster") || "";
+      const showFallback = () => {
+        video.hidden = true;
+        fallback.hidden = false;
+      };
+
+      fallback.src = poster;
+      video.poster = poster;
+      video.src = params.get("video") || "";
+      document.querySelector(".status").textContent = params.get("message") || "";
+      video.addEventListener("error", showFallback, { once: true });
+      video.play().catch(showFallback);
+    </script>
+  </body>
+</html>

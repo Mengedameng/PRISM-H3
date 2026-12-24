@@ -1,0 +1,138 @@
+[CmdletBinding()]
+param()
+
+Set-StrictMode -Version 2.0
+$ErrorActionPreference = "Stop"
+$workspace = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot ".."))
+$allowedParent = Join-Path $workspace "staging-tests"
+$testRoot = Join-Path $allowedParent "unified-v05-e2e"
+if (-not $testRoot.StartsWith($allowedParent + "\", [StringComparison]::OrdinalIgnoreCase)) { throw "Unsafe test root." }
+if (Test-Path -LiteralPath $testRoot) { [IO.Directory]::Delete($testRoot, $true) }
+[IO.Directory]::CreateDirectory($testRoot) | Out-Null
+
+$sourceZero = Join-Path $workspace "packaging\unified-v05"
+$zero = Join-Path $testRoot "zero"
+$componentsRoot = Join-Path $testRoot "components"
+$stages = Join-Path $testRoot "component-stages"
+Copy-Item -LiteralPath $sourceZero -Destination $zero -Recurse
+[IO.Directory]::CreateDirectory($componentsRoot) | Out-Null
+[IO.Directory]::CreateDirectory($stages) | Out-Null
+$sevenZip = Join-Path $zero "tools\7za.exe"
+
+function Write-Utf8Json {
+    param([string]$Path, [object]$Value, [int]$Depth = 10)
+    [IO.File]::WriteAllText($Path, ($Value | ConvertTo-Json -Depth $Depth) + [Environment]::NewLine, (New-Object Text.UTF8Encoding($false)))
+}
+
+function New-FixtureComponent {
+    param(
+        [string]$Id,
+        [string]$PayloadId,
+        [string]$ArchiveBase,
+        [hashtable]$PayloadFiles,
+        [bool]$Required,
+        [bool]$Split,
+        [bool]$HashFiles = $true
+    )
+    $stage = Join-Path $stages $Id
+    [IO.Directory]::CreateDirectory($stage) | Out-Null
+    foreach ($relative in $PayloadFiles.Keys) {
+        $path = Join-Path $stage $relative
+        [IO.Directory]::CreateDirectory((Split-Path -Parent $path)) | Out-Null
+        [IO.File]::WriteAllText($path, [string]$PayloadFiles[$relative], [Text.Encoding]::ASCII)
+    }
+    $entries = @(Get-ChildItem -LiteralPath $stage -Recurse -File | ForEach-Object {
+        [pscustomobject][ordered]@{
+            relative_path = $_.FullName.Substring($stage.Length + 1).Replace("/", "\")
+            size_bytes = [int64]$_.Length
+            sha256 = $(if ($HashFiles) { (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash } else { "" })
+        }
+    } | Sort-Object relative_path)
+    Write-Utf8Json -Path (Join-Path $stage "COMPONENT_PAYLOAD_MANIFEST.json") -Value ([pscustomobject][ordered]@{
+        schema_version = 1
+        component_id = $PayloadId
+        component_version = "fixture"
+        file_count = $entries.Count
+        total_bytes = [int64](($entries | Measure-Object size_bytes -Sum).Sum)
+        files = $entries
+    })
+    $archive = Join-Path $componentsRoot $ArchiveBase
+    $args = @("a", "-t7z", $archive, (Join-Path $stage "*"), "-mx=0")
+    if ($Split) { $args += "-v200k" }
+    & $sevenZip @args | Out-Null
+    if ($LASTEXITCODE -ne 0) { throw "Fixture archive failed: $Id" }
+    $archiveFiles = if ($Split) {
+        @(Get-ChildItem -LiteralPath $componentsRoot -Filter ((Split-Path -Leaf $archive) + ".???") -File | Sort-Object Name)
+    } else { @(Get-Item -LiteralPath $archive) }
+    return [pscustomobject][ordered]@{
+        id = $Id
+        payload_id = $PayloadId
+        display_name = $Id
+        required = $Required
+        default_8gb = $Id -eq "acceleration-h3"
+        default_12gb = $Id -in @("acceleration-h3", "ref2va-native")
+        installed_bytes = [int64](($entries | Measure-Object size_bytes -Sum).Sum)
+        archive_first = $archiveFiles[0].Name
+        files = @($archiveFiles | ForEach-Object { [pscustomobject][ordered]@{ name = $_.Name; bytes = [int64]$_.Length; sha256 = (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash } })
+    }
+}
+
+$componentList = @(
+    (New-FixtureComponent -Id "model-fl2va-native" -PayloadId "model-fl2va-native" -ArchiveBase "PRISM-H3_Unified-Model-FL2VA-Native_2026-08-08_v01_candidate.7z" -PayloadFiles @{ "payload\backend\ComfyUI-H3\ComfyUI\models\diffusion_models\minimax_h3_fl2va_pruned_int8_convrot.safetensors" = "fl2va" } -Required $true -Split $true),
+    (New-FixtureComponent -Id "model-text-encoder-nvfp4" -PayloadId "model-text-encoder-nvfp4" -ArchiveBase "PRISM-H3_Unified-Model-TextEncoder-NVFP4_2026-08-08_v01_candidate.7z" -PayloadFiles @{ "payload\backend\ComfyUI-H3\ComfyUI\models\text_encoders\qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors" = "text" } -Required $true -Split $true),
+    (New-FixtureComponent -Id "model-video-vae-fp16" -PayloadId "model-video-vae-fp16" -ArchiveBase "PRISM-H3_Unified-Model-VideoVAE-FP16_2026-08-08_v01_candidate.7z" -PayloadFiles @{ "payload\backend\ComfyUI-H3\ComfyUI\models\vae\minimax_h3_video_vae_fp16.safetensors" = "video" } -Required $true -Split $true),
+    (New-FixtureComponent -Id "model-audio-vae-fp32" -PayloadId "model-audio-vae-fp32" -ArchiveBase "PRISM-H3_Unified-Model-AudioVAE-FP32_2026-08-08_v01_candidate.7z" -PayloadFiles @{ "payload\backend\ComfyUI-H3\ComfyUI\models\vae\minimax_h3_audio_vae_fp32.safetensors" = "audio" } -Required $true -Split $true),
+    (New-FixtureComponent -Id "runtime-win-cuda13" -PayloadId "unified-runtime-win-cuda13-torch210" -ArchiveBase "PRISM-H3_Unified-Runtime-Win-CUDA13_2026-08-08_v01_candidate.7z" -PayloadFiles @{ "payload\backend\ComfyUI-H3\python_embeded\python.exe" = "python"; "payload\backend\ComfyUI-H3\ComfyUI\main.py" = "main" } -Required $true -Split $false -HashFiles $false),
+    (New-FixtureComponent -Id "acceleration-h3" -PayloadId "unified-acceleration-h3" -ArchiveBase "PRISM-H3_Unified-Acceleration-H3_2026-08-08_v01_candidate.7z" -PayloadFiles @{ "payload\backend\ComfyUI-H3\ComfyUI\custom_nodes\ComfyUI-KJNodes\nodes\ltxv_nodes.py" = "sage"; "payload\backend\ComfyUI-H3\ComfyUI\custom_nodes\ComfyUI-Spectrum-MiniMax-H3\nodes.py" = "spectrum"; "payload\backend\ComfyUI-H3\ComfyUI\custom_nodes\ComfyUI-MiniMax-H3-Turbo\__init__.py" = "turbo" } -Required $false -Split $false),
+    (New-FixtureComponent -Id "ref2va-native" -PayloadId "unified-ref2va-native" -ArchiveBase "PRISM-H3_Unified-Ref2VA-Native_2026-08-08_v01_candidate.7z" -PayloadFiles @{ "payload\backend\ComfyUI-H3\ComfyUI\models\diffusion_models\minimax_h3_ref2va_pruned_int8_convrot.safetensors" = "ref" } -Required $false -Split $true)
+)
+Write-Utf8Json -Path (Join-Path $zero "COMPONENT_CATALOG.json") -Value ([pscustomobject][ordered]@{
+    schema_version = 1
+    catalog_id = "PRISM-H3-UNIFIED-FIXTURE-v05"
+    frontend_version = "0.4.14"
+    components = $componentList
+})
+
+$facts8 = Join-Path $testRoot "facts8.json"
+$facts12 = Join-Path $testRoot "facts12.json"
+Write-Utf8Json -Path $facts8 -Value ([pscustomobject]@{ ram_gib = 32; vram_gib = 8 })
+Write-Utf8Json -Path $facts12 -Value ([pscustomobject]@{ ram_gib = 32; vram_gib = 12 })
+$installer = Join-Path $zero "PRISM-H3-Unified-Install.ps1"
+
+function Invoke-TestInstall {
+    param([string]$Preset, [string]$Facts, [string]$Target, [string]$Ref, [string]$Shortcut)
+    & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $installer -NoUi -Preset $Preset -Acceleration yes -Ref2VA $Ref -ComponentRoot $componentsRoot -InstallRoot $Target -SkipHardwareCheck -HardwareFactsPath $Facts -ShortcutRoot $Shortcut
+    if ($LASTEXITCODE -ne 0) { throw "Unified fixture install failed: $Preset / $LASTEXITCODE" }
+}
+
+$install8 = Join-Path $testRoot "installed\PRISM-H3-Unified-8GB"
+$shortcut8 = Join-Path $testRoot "shortcuts8"
+Invoke-TestInstall -Preset "8gb" -Facts $facts8 -Target $install8 -Ref "no" -Shortcut $shortcut8
+$accelReceipt = Join-Path $install8 ".prism-h3-components\acceleration-h3.receipt.json"
+$accelReceiptHash = (Get-FileHash -LiteralPath $accelReceipt -Algorithm SHA256).Hash
+Invoke-TestInstall -Preset "8gb" -Facts $facts8 -Target $install8 -Ref "no" -Shortcut $shortcut8
+if ((Get-FileHash -LiteralPath $accelReceipt -Algorithm SHA256).Hash -ne $accelReceiptHash) { throw "Resume unexpectedly rewrote unchanged acceleration receipt." }
+
+$receipt8 = Get-Content -LiteralPath (Join-Path $install8 "UNIFIED_INSTALL_RECEIPT_v05.json") -Raw -Encoding UTF8 | ConvertFrom-Json
+if ([string]$receipt8.runtime_profile -ne "8gb_lite" -or [bool]$receipt8.ref2va) { throw "Unexpected 8GB preset result." }
+if (-not (Test-Path -LiteralPath (Join-Path $install8 "payload\backend\ComfyUI-H3\ComfyUI\custom_nodes\ComfyUI-KJNodes\nodes\ltxv_nodes.py"))) { throw "8GB acceleration node missing." }
+
+$install12 = Join-Path $testRoot "installed\PRISM-H3-Unified-12GB"
+$shortcut12 = Join-Path $testRoot "shortcuts12"
+Invoke-TestInstall -Preset "12gb" -Facts $facts12 -Target $install12 -Ref "yes" -Shortcut $shortcut12
+$receipt12 = Get-Content -LiteralPath (Join-Path $install12 "UNIFIED_INSTALL_RECEIPT_v05.json") -Raw -Encoding UTF8 | ConvertFrom-Json
+if ([string]$receipt12.runtime_profile -ne "12gb_stable" -or -not [bool]$receipt12.ref2va) { throw "Unexpected 12GB preset result." }
+if (-not (Test-Path -LiteralPath (Join-Path $install12 "payload\backend\ComfyUI-H3\ComfyUI\models\diffusion_models\minimax_h3_ref2va_pruned_int8_convrot.safetensors"))) { throw "12GB Ref2VA component missing." }
+
+[pscustomobject][ordered]@{
+    status = "PASS"
+    install_8gb = "passed"
+    resume_unchanged_components = "passed"
+    install_12gb = "passed"
+    runtime_profile_8gb = [string]$receipt8.runtime_profile
+    runtime_profile_12gb = [string]$receipt12.runtime_profile
+    acceleration_8gb = [bool]$receipt8.acceleration
+    ref2va_8gb = [bool]$receipt8.ref2va
+    ref2va_12gb = [bool]$receipt12.ref2va
+    frontend_version = (Get-Item -LiteralPath (Get-ChildItem -LiteralPath (Join-Path $install8 "payload\PRISM-H3-Console") -Filter "*.exe" | Where-Object { $_.Name.StartsWith("PRISM H3") } | Select-Object -First 1).FullName).VersionInfo.FileVersion
+} | ConvertTo-Json -Depth 4

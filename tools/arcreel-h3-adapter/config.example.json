@@ -1,0 +1,17 @@
+{
+  "listen_host": "127.0.0.1",
+  "listen_port": 18980,
+  "api_key": "prism-local-请运行程序自动生成",
+  "prism_discovery_file": "",
+  "public_base_url": "",
+  "generation": {
+    "resolution_768p": "auto",
+    "allow_2k_to_1080p": false,
+    "steps": 20,
+    "confirm_high_risk": true,
+    "use_sage_when_available": true,
+    "use_spectrum_when_available": true,
+    "frame_fit": "cover",
+    "crop_delivery": true
+  }
+}

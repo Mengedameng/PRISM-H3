@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">PRISM H3 图形标</title>
+  <desc id="desc">一束暖白光进入三棱镜，折射为橙红、紫罗兰和青蓝三束光。</desc>
+  <defs>
+    <linearGradient id="prismBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#253044"/>
+      <stop offset="0.52" stop-color="#151d2a"/>
+      <stop offset="1" stop-color="#0d131d"/>
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+  <g fill="none" stroke-linecap="round">
+    <path d="M76 512H362" stroke="#fff1dc" stroke-width="72" opacity=".13" filter="url(#softGlow)"/>
+    <path d="M76 512H362" stroke="#fff4e7" stroke-width="42"/>
+    <path d="M640 430L954 278" stroke="#ff5f45" stroke-width="68" opacity=".13" filter="url(#softGlow)"/>
+    <path d="M640 430L954 278" stroke="#ff5f45" stroke-width="38"/>
+    <path d="M684 512H960" stroke="#9d7bff" stroke-width="68" opacity=".13" filter="url(#softGlow)"/>
+    <path d="M684 512H960" stroke="#9d7bff" stroke-width="38"/>
+    <path d="M640 594L954 746" stroke="#46d7d4" stroke-width="68" opacity=".13" filter="url(#softGlow)"/>
+    <path d="M640 594L954 746" stroke="#46d7d4" stroke-width="38"/>
+  </g>
+  <path d="M348 158V866L750 512Z" fill="url(#prismBody)" stroke="#f6efe5" stroke-width="24" stroke-linejoin="round"/>
+  <path d="M364 512H690" fill="none" stroke="#fff3df" stroke-width="18" stroke-linecap="round" opacity=".88"/>
+  <circle cx="690" cy="512" r="20" fill="#fff8ee"/>
+</svg>

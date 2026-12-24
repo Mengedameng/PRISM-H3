@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "file_count": 1,
+  "total_bytes": 5,
+  "files": [
+    {
+      "relative_path": "payload\\backend\\ComfyUI-H3\\base-placeholder.txt",
+      "size_bytes": 5,
+      "sha256": "F34848CA92665C342ABD5816C9E3EDA0E82180671195362BCD0080544A3BC2AC"
+    }
+  ]
+}

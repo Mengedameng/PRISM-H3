@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MiniMax H3 Prompt Studio 本地增强版 V3 严格禁字幕</title>
+<style>
+:root{
+  --bg:#0d1016;
+  --panel:#151a22;
+  --panel2:#1b2230;
+  --panel3:#11161e;
+  --line:#2c3445;
+  --text:#ecf1f8;
+  --muted:#9aa6b2;
+  --accent:#70a5ff;
+  --accent2:#56d6a7;
+  --warn:#ffcc66;
+  --danger:#ff7b7b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,"Microsoft YaHei",system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+.wrap{max-width:1680px;margin:0 auto;padding:18px}
+.topbar{
+  display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px
+}
+.title h1{margin:0;font-size:24px}
+.title .sub{margin-top:6px;color:var(--muted);font-size:13px;line-height:1.6}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{
+  padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:12px;
+  background:rgba(255,255,255,.02)
+}
+.layout{
+  display:grid;
+  grid-template-columns: 420px minmax(0,1fr) 500px;
+  gap:14px;
+}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px;
+  min-height:120px;
+}
+.card h2{
+  margin:0 0 12px;
+  font-size:16px;
+}
+.section{
+  padding-top:14px;
+  border-top:1px solid var(--line);
+  margin-top:14px;
+}
+.section:first-child{padding-top:0;border-top:0;margin-top:0}
+.section-title{
+  font-size:13px;font-weight:700;margin-bottom:10px;color:#dfe7f3
+}
+label{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+input,select,textarea{
+  width:100%;
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:10px 12px;
+  font-size:14px;
+  outline:none;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+textarea{resize:vertical;min-height:80px;line-height:1.55}
+#sourceScript{min-height:260px}
+.small{font-size:12px;color:var(--muted);line-height:1.6}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+button{
+  appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--text);
+  border-radius:10px;padding:10px 14px;cursor:pointer;font-size:14px;font-weight:600
+}
+button:hover{filter:brightness(1.07)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#08111d}
+button.ok{background:var(--accent2);border-color:var(--accent2);color:#081812}
+button.warn{background:#ffcb66;border-color:#ffcb66;color:#241a05}
+button.danger{background:#ff8b8b;border-color:#ff8b8b;color:#220809}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.mono{font-family:Consolas, Menlo, Monaco, monospace}
+#studioHeader{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px
+}
+#shotList{
+  display:flex;flex-direction:column;gap:12px;
+}
+.shot-card{
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--panel3);
+  overflow:hidden;
+}
+.shot-head{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:10px 12px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)
+}
+.shot-head-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.shot-index{
+  min-width:28px;height:28px;border-radius:999px;background:var(--accent);color:#08111d;
+  display:grid;place-items:center;font-weight:800;font-size:13px
+}
+.shot-title{font-weight:700;font-size:14px}
+.shot-body{padding:12px}
+.shot-toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.shot-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shot-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.out-panel textarea{
+  min-height:430px;
+  font-family:Consolas, Menlo, Monaco, monospace;
+  white-space:pre-wrap;
+  font-size:13px;
+}
+.pill{
+  display:inline-block;padding:4px 8px;border-radius:999px;background:rgba(112,165,255,.12);
+  color:#b8d0ff;border:1px solid rgba(112,165,255,.25);font-size:12px
+}
+.notice{
+  padding:10px 12px;border-radius:12px;background:rgba(86,214,167,.08);border:1px solid rgba(86,214,167,.2);
+  color:#c8f3e5;font-size:12px;line-height:1.7
+}
+.note-yellow{
+  padding:10px 12px;border-radius:12px;background:rgba(255,203,102,.08);border:1px solid rgba(255,203,102,.2);
+  color:#ffe3a3;font-size:12px;line-height:1.7
+}
+.status{font-size:12px;color:var(--accent2);min-height:18px;margin-top:8px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:12px;color:var(--muted);line-height:1.7}
+hr.sep{border:none;border-top:1px dashed var(--line);margin:10px 0}
+@media (max-width:1400px){
+  .layout{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="title">
+      <h1>MiniMax H3 Prompt Studio 本地增强版 V3</h1>
+      <div class="sub">
+        从“单镜头模板”升级为“剧本拆镜工作台”：粘贴剧本 → 自动拆分建议镜头 → 逐镜编辑 → 自动生成单镜 H3 Prompt → 导出 TXT / JSON。默认严格禁止字幕、对白转写与文字叠加。
+      </div>
+    </div>
+    <div class="badges">
+      <div class="badge">本地离线运行</div>
+      <div class="badge">无需 API</div>
+      <div class="badge">适合 H3 单镜头低负载生成</div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <!-- Left -->
+    <div class="card">
+      <h2>① 剧本输入与拆镜</h2>
+
+      <div class="section">
+        <div class="section-title">原始文本</div>
+        <textarea id="sourceScript" placeholder="把一段剧本粘贴进来，例如：
+【站台。林晚靠在柱子上刷手机，屏幕显示'23:47'。远处传来地铁轰鸣。】
+
+老人：（蹒跚走来，站在她旁边）姑娘，等最后一班？
+
+林晚：（头也不抬）嗯。
+
+老人：我也是。每天这个点，去看我老伴。
+
+林晚：（抬头，礼貌一笑）挺好的。"></textarea>
+        <div class="small" style="margin-top:8px">
+          支持识别：<br>
+          1）【场景 / 动作说明】<br>
+          2）角色名：对白<br>
+          3）角色名：（动作）对白<br>
+          4）**角色名**：对白
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">拆镜设置</div>
+        <div class="row">
+          <div>
+            <label>默认 H3 模式</label>
+            <select id="globalMode">
+              <option value="full" selected>Full Reference</option>
+              <option value="i2va">I2VA</option>
+              <option value="t2va">T2VA</option>
+            </select>
+          </div>
+          <div>
+            <label>默认单镜时长</label>
+            <select id="globalDuration">
+              <option>3秒</option>
+              <option>4秒</option>
+              <option selected>5秒</option>
+              <option>6秒</option>
+              <option>7秒</option>
+              <option>8秒</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:10px">
+          <div>
+            <label>默认画面风格</label>
+            <input id="globalStyle" value="Live-action, cinematic, realistic contemporary Chinese urban drama.">
+          </div>
+          <div>
+            <label>默认环境音</label>
+            <input id="globalSound" value="Natural scene ambience continues underneath the dialogue.">
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:10px">
+          <div>
+            <label>默认非画内音乐</label>
+            <input id="globalMusic" value="N/A">
+          </div>
+          <div>
+            <label>字幕控制</label>
+            <select id="globalSubtitlePolicy">
+              <option value="forbid" selected>严格禁止字幕 / 对白文字叠加</option>
+              <option value="allow">允许字幕</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:10px">
+          <div>
+            <label>默认运镜</label>
+            <select id="globalCamera">
+              <option>The camera holds a static shot.</option>
+              <option selected>The camera slowly pushes in with small amplitude.</option>
+              <option>The camera slowly pulls out with small amplitude.</option>
+              <option>The camera slowly tracks right with small amplitude.</option>
+              <option>The camera slowly tracks left with small amplitude.</option>
+            </select>
+          </div>
+          <div>
+            <label>提示</label>
+            <div class="note-yellow" style="margin:0">
+              严格禁字幕开启后：对白只通过声音呈现，不生成字幕、对白转写、说话人标签、歌词字幕、片头片尾字卡或烧录文字；仅保留镜头中明确描述的实体场景文字。
+            </div>
+          </div>
+        </div>
+
+        <div class="note-yellow" style="margin-top:10px">
+          自动拆镜只是“建议初稿”，不是导演级最终分镜。你仍然需要逐镜检查：主体是否单一、动作是否过多、对白是否应该再拆开。
+        </div>
+
+        <div class="actions" style="margin-top:12px">
+          <button class="primary" id="parseBtn">自动拆分为镜头</button>
+          <button id="loadExampleBtn">载入示例</button>
+          <button id="clearSourceBtn">清空原文</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">项目级信息</div>
+        <div class="row">
+          <div>
+            <label>项目名</label>
+            <input id="projectName" value="MiniMax H3 项目">
+          </div>
+          <div>
+            <label>场景默认描述</label>
+            <input id="globalScene" value="a quiet late-night urban location">
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <div>
+            <label>默认景别</label>
+            <select id="globalShotSize">
+              <option>wide shot</option>
+              <option>medium-wide shot</option>
+              <option selected>medium close-up</option>
+              <option>close-up</option>
+              <option>extreme close-up</option>
+            </select>
+          </div>
+          <div>
+            <label>默认声音特征（未识别角色时）</label>
+            <input id="globalVoice" value="natural Mandarin voice">
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">导入 / 导出项目</div>
+        <div class="actions">
+          <button id="exportJsonBtn">导出项目 JSON</button>
+          <button id="importJsonBtn">导入项目 JSON</button>
+          <input type="file" id="jsonFileInput" accept=".json" style="display:none">
+        </div>
+        <div class="small" style="margin-top:8px">
+          可保存当前所有镜头与字段，方便下次继续编辑。
+        </div>
+      </div>
+    </div>
+
+    <!-- Middle -->
+    <div class="card">
+      <div id="studioHeader">
+        <h2 style="margin:0">② 镜头工作台</h2>
+        <div class="actions">
+          <button class="ok" id="addShotBtn">手动新增镜头</button>
+          <button id="reindexBtn">重排镜号</button>
+          <button class="danger" id="clearShotsBtn">清空全部镜头</button>
+        </div>
+      </div>
+
+      <div class="notice">
+        建议规则：一个镜头尽量只保留 <strong>1个主要人物 + 1个核心动作 + 1句对白 + 1种运镜</strong>。如果同一镜头里既有多人说话，又要做大动作、特写文字、复杂反应，最好继续拆开。
+      </div>
+
+      <div id="shotList" style="margin-top:12px"></div>
+    </div>
+
+    <!-- Right -->
+    <div class="card out-panel">
+      <h2>③ Prompt 输出与导出</h2>
+
+      <div class="section">
+        <div class="section-title">当前镜头 Prompt</div>
+        <textarea id="singleOutput" placeholder="点击任意镜头中的“生成本镜 Prompt”后显示。"></textarea>
+        <div class="actions" style="margin-top:10px">
+          <button class="primary" id="copySingleBtn">复制当前镜头 Prompt</button>
+          <button id="downloadSingleBtn">下载当前镜头 TXT</button>
+          <button id="clearSingleBtn">清空当前镜头输出</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">全部镜头 Prompt（合集）</div>
+        <textarea id="allOutput" placeholder="点击“生成全部镜头 Prompt”后显示。"></textarea>
+        <div class="actions" style="margin-top:10px">
+          <button class="primary" id="generateAllBtn">生成全部镜头 Prompt</button>
+          <button id="copyAllBtn">复制合集</button>
+          <button id="downloadAllBtn">下载合集 TXT</button>
+          <button id="clearAllBtn">清空合集输出</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">自动校验提示</div>
+        <div id="analysisBox" class="kv"></div>
+      </div>
+
+      <div id="status" class="status"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+
+const $ = id => document.getElementById(id);
+
+const EXAMPLE_TEXT = `【站台。林晚靠在柱子上刷手机，屏幕显示"23:47"。远处传来地铁轰鸣。】
+
+老人：（蹒跚走来，站在她旁边）姑娘，等最后一班？
+
+林晚：（头也不抬）嗯。
+
+老人：我也是。每天这个点，去看我老伴。
+
+林晚：（抬头，礼貌一笑）挺好的。`;
+
+const shotList = $("shotList");
+const statusEl = $("status");
+const singleOutput = $("singleOutput");
+const allOutput = $("allOutput");
+let shotCounter = 0;
+let activeShotId = null;
+
+function setStatus(text){
+  statusEl.textContent = text || "";
+}
+
+function clean(v){
+  return (v || "").trim();
+}
+
+function escapeHtml(str){
+  return (str || "").replace(/[&<>"']/g, m => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[m]));
+}
+
+function capitalizeName(name){
+  const n = clean(name);
+  if(!n) return "Character";
+  if(/^[A-Za-z\s]+$/.test(n)){
+    return n.replace(/\b\w/g, s => s.toUpperCase());
+  }
+  return n;
+}
+
+function voiceGuess(name){
+  const map = {
+    "林晚":"quiet young Mandarin female voice",
+    "老人":"gentle, slightly aged Mandarin male voice",
+    "林乔":"low, controlled Mandarin female voice",
+    "唐婧":"young Mandarin female voice",
+    "孟知意":"gentle mature Mandarin female voice",
+    "周叙":"restrained Mandarin male voice",
+    "方恪":"calm mature Mandarin male voice",
+    "韩峥":"measured mature Mandarin male voice",
+    "秦川":"clear Mandarin male voice"
+  };
+  return map[clean(name)] || clean($("globalVoice").value) || "natural Mandarin voice";
+}
+
+function subjectIdForName(name){
+  if(!name) return "1";
+  let seen = {};
+  const cards = [...document.querySelectorAll(".shot-card")];
+  cards.forEach(card=>{
+    const nm = clean(card.querySelector(".f-charName")?.value);
+    const sid = clean(card.querySelector(".f-subjectId")?.value);
+    if(nm && sid && !seen[nm]) seen[nm] = sid;
+  });
+  if(seen[name]) return seen[name];
+  const used = Object.values(seen).map(v=>parseInt(v,10)).filter(v=>!Number.isNaN(v));
+  const next = used.length ? Math.max(...used)+1 : 1;
+  return String(next);
+}
+
+function speakerIdForName(name){
+  if(!name) return "1";
+  let seen = {};
+  const cards = [...document.querySelectorAll(".shot-card")];
+  cards.forEach(card=>{
+    const nm = clean(card.querySelector(".f-charName")?.value);
+    const sid = clean(card.querySelector(".f-speakerId")?.value);
+    if(nm && sid && !seen[nm]) seen[nm] = sid;
+  });
+  if(seen[name]) return seen[name];
+  const used = Object.values(seen).map(v=>parseInt(v,10)).filter(v=>!Number.isNaN(v));
+  const next = used.length ? Math.max(...used)+1 : 1;
+  return String(next);
+}
+
+function sceneGuess(text){
+  const t = clean(text);
+  if(!t) return clean($("globalScene").value);
+  return t
+    .replace(/^【|】$/g,"")
+    .replace(/[。]+$/,"")
+    .replace(/屏幕显示.*$/,"")
+    .replace(/远处传来.*$/,"")
+    .trim() || clean($("globalScene").value);
+}
+
+function shotSizeGuess(item){
+  if(item.type === "action") return "medium-wide shot";
+  if(item.dialogue && item.dialogue.length <= 4) return "medium close-up";
+  if(item.dialogue && item.dialogue.length > 18) return "medium close-up";
+  return clean($("globalShotSize").value);
+}
+
+function cameraGuess(item){
+  if(item.type === "action") return "The camera holds a static shot.";
+  if(item.action && /抬头|看向|转头|抬眼|抬起/.test(item.action)) return "The camera slowly pushes in with small amplitude.";
+  return clean($("globalCamera").value);
+}
+
+function actionToEnglishHint(actionZh, charName){
+  const map = [
+    [/头也不抬/, `${charName} keeps looking at the phone without raising her eyes.`],
+    [/抬头/, `${charName} slowly raises her eyes toward the other person.`],
+    [/礼貌一笑/, `${charName} gives a small polite smile.`],
+    [/蹒跚走来/, `He slowly walks into the frame with slightly unsteady steps.`],
+    [/站在她旁边/, `He stops beside her and keeps a polite distance.`],
+    [/刷手机/, `${charName} looks down at the phone in hand.`],
+  ];
+  for(const [re, out] of map){
+    if(re.test(actionZh)) return out;
+  }
+  return actionZh ? `${charName} performs the action indicated in the script.` : "";
+}
+
+function dialogueToTitle(dialogue){
+  const d = clean(dialogue);
+  if(!d) return "动作镜头";
+  return d.length > 14 ? d.slice(0,14) + "…" : d;
+}
+
+function defaultMusic(){
+  return clean($("globalMusic").value) || "N/A";
+}
+
+function subtitleConstraint(){
+  const el = $("globalSubtitlePolicy");
+  if(!el || el.value !== "forbid") return "";
+  return "Critical visual constraint: The final video contains no subtitles or captions at any time. All dialogue is audio-only and is never rendered as visible text. Do not add dialogue transcriptions, speaker labels, karaoke lyrics, title cards, end cards, or burned-in text overlays. Do not invent any other readable text; only physical scene text explicitly described in this shot may remain.";
+}
+
+function defaultSoundForScene(sceneText){
+  const scene = clean(sceneText);
+  if(/地铁|站台|列车/.test(scene)) return "Low metro ventilation hum and distant train noise continue underneath the dialogue.";
+  if(/办公室|会议室/.test(scene)) return "Quiet room ambience with a faint air-conditioning hum continues underneath the dialogue.";
+  return clean($("globalSound").value) || "Natural scene ambience continues underneath the dialogue.";
+}
+
+function parseScriptBlocks(text){
+  const raw = text.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+  const blocks = [];
+  for(const line of raw){
+    if(/^【.*】$/.test(line)){
+      blocks.push({
+        type:"action",
+        raw: line,
+        sceneNote: line
+      });
+      continue;
+    }
+
+    // **角色**：（动作）对白
+    let m = line.match(/^\*{0,2}([^：:*\n]+)\*{0,2}\s*[：:]\s*（([^）]+)）\s*(.+)$/);
+    if(m){
+      blocks.push({
+        type:"dialogue",
+        raw: line,
+        charName: clean(m[1]),
+        actionZh: clean(m[2]),
+        dialogue: clean(m[3])
+      });
+      continue;
+    }
+
+    // **角色**：对白
+    m = line.match(/^\*{0,2}([^：:*\n]+)\*{0,2}\s*[：:]\s*(.+)$/);
+    if(m){
+      blocks.push({
+        type:"dialogue",
+        raw: line,
+        charName: clean(m[1]),
+        actionZh: "",
+        dialogue: clean(m[2])
+      });
+      continue;
+    }
+
+    blocks.push({
+      type:"action",
+      raw: line,
+      sceneNote: line
+    });
+  }
+  return blocks;
+}
+
+function transformBlocksToShots(blocks){
+  let rememberedScene = clean($("globalScene").value);
+  const shots = [];
+
+  blocks.forEach((b, idx)=>{
+    if(b.type === "action"){
+      const sc = sceneGuess(b.sceneNote);
+      rememberedScene = sc || rememberedScene;
+
+      const initial = /刷手机/.test(b.sceneNote)
+        ? `A young woman leans quietly against a pillar and looks down at the phone in her hand.`
+        : `The environment is established clearly in frame.`;
+
+      const action = /轰鸣|地铁/.test(b.sceneNote)
+        ? `A distant train rumble gradually becomes audible from deeper inside the tunnel.`
+        : `The shot stays focused on the environment and current state.`;
+
+      const result = /23:47/.test(b.sceneNote)
+        ? `The phone screen clearly shows "23:47".`
+        : `The environment remains calm and readable at the end of the shot.`;
+
+      shots.push({
+        title: "环境建立",
+        mode: clean($("globalMode").value),
+        duration: clean($("globalDuration").value),
+        charName: "",
+        subjectId: "1",
+        speakerId: "1",
+        referenceDesc: "using the supplied scene or character reference when available",
+        voice: clean($("globalVoice").value),
+        scene: rememberedScene,
+        shotSize: "medium-wide shot",
+        initial,
+        action,
+        result,
+        camera: "The camera holds a static shot.",
+        style: clean($("globalStyle").value),
+        dialogue: "",
+        soundscape: defaultSoundForScene(rememberedScene),
+        music: defaultMusic(),
+        sourceText: b.raw
+      });
+    } else {
+      const charName = clean(b.charName);
+      const actionHint = actionToEnglishHint(b.actionZh, capitalizeName(charName));
+      const initial = b.actionZh
+        ? `${capitalizeName(charName)} is shown in the established scene. ${actionHint}`
+        : `${capitalizeName(charName)} is shown in the established scene.`;
+
+      const action = b.actionZh
+        ? `${capitalizeName(charName)} continues the interaction naturally before speaking.`
+        : `${capitalizeName(charName)} focuses on the interaction and prepares to speak.`;
+
+      const result = b.actionZh && /礼貌一笑/.test(b.actionZh)
+        ? `${capitalizeName(charName)} keeps a polite and restrained expression after speaking.`
+        : `After speaking, ${capitalizeName(charName)} remains in the moment for a brief beat.`;
+
+      shots.push({
+        title: `${charName}｜${dialogueToTitle(b.dialogue)}`,
+        mode: clean($("globalMode").value),
+        duration: clean($("globalDuration").value),
+        charName: charName,
+        subjectId: subjectIdForName(charName),
+        speakerId: speakerIdForName(charName),
+        referenceDesc: "using the exact character appearance from the supplied reference image",
+        voice: voiceGuess(charName),
+        scene: rememberedScene || clean($("globalScene").value),
+        shotSize: shotSizeGuess(b),
+        initial,
+        action,
+        result,
+        camera: cameraGuess({type:b.type, action:b.actionZh, dialogue:b.dialogue}),
+        style: clean($("globalStyle").value),
+        dialogue: b.dialogue,
+        soundscape: defaultSoundForScene(rememberedScene),
+        music: defaultMusic(),
+        sourceText: b.raw
+      });
+    }
+  });
+
+  return shots;
+}
+
+function cardTemplate(data, id){
+  return `
+  <div class="shot-card" data-shot-id="${id}">
+    <div class="shot-head">
+      <div class="shot-head-left">
+        <div class="shot-index">${id}</div>
+        <div class="shot-title">${escapeHtml(data.title || `镜头 ${id}`)}</div>
+        <span class="pill">${escapeHtml(data.duration || "5秒")}</span>
+      </div>
+      <div class="shot-toolbar">
+        <button class="btn-generate">生成本镜 Prompt</button>
+        <button class="btn-duplicate">复制镜头</button>
+        <button class="btn-delete">删除</button>
+      </div>
+    </div>
+    <div class="shot-body">
+      <div class="shot-grid-3">
+        <div>
+          <label>镜头标题</label>
+          <input class="f-title" value="${escapeHtml(data.title || '')}">
+        </div>
+        <div>
+          <label>模式</label>
+          <select class="f-mode">
+            <option value="full" ${data.mode==='full'?'selected':''}>Full Reference</option>
+            <option value="i2va" ${data.mode==='i2va'?'selected':''}>I2VA</option>
+            <option value="t2va" ${data.mode==='t2va'?'selected':''}>T2VA</option>
+          </select>
+        </div>
+        <div>
+          <label>建议时长</label>
+          <select class="f-duration">
+            ${["3秒","4秒","5秒","6秒","7秒","8秒"].map(v=>`<option ${data.duration===v?'selected':''}>${v}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+
+      <div class="shot-grid-3" style="margin-top:10px">
+        <div><label>角色名</label><input class="f-charName" value="${escapeHtml(data.charName || '')}"></div>
+        <div><label>Subject 编号</label><input class="f-subjectId mono" value="${escapeHtml(data.subjectId || '1')}"></div>
+        <div><label>Speaker 编号</label><input class="f-speakerId mono" value="${escapeHtml(data.speakerId || '1')}"></div>
+      </div>
+
+      <div class="shot-grid" style="margin-top:10px">
+        <div><label>人物参考说明</label><input class="f-referenceDesc" value="${escapeHtml(data.referenceDesc || '')}"></div>
+        <div><label>声音特征</label><input class="f-voice" value="${escapeHtml(data.voice || '')}"></div>
+      </div>
+
+      <div class="shot-grid" style="margin-top:10px">
+        <div><label>场景</label><input class="f-scene" value="${escapeHtml(data.scene || '')}"></div>
+        <div><label>景别</label>
+          <select class="f-shotSize">
+            ${["wide shot","medium-wide shot","medium close-up","close-up","extreme close-up"].map(v=>`<option ${data.shotSize===v?'selected':''}>${v}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:10px">
+        <label>初始状态 / 位置</label>
+        <textarea class="f-initial">${escapeHtml(data.initial || '')}</textarea>
+      </div>
+
+      <div style="margin-top:10px">
+        <label>核心动作（建议只写一个主要动作）</label>
+        <textarea class="f-action">${escapeHtml(data.action || '')}</textarea>
+      </div>
+
+      <div style="margin-top:10px">
+        <label>动作结果 / 表情落点</label>
+        <textarea class="f-result">${escapeHtml(data.result || '')}</textarea>
+      </div>
+
+      <div class="shot-grid" style="margin-top:10px">
+        <div>
+          <label>运镜</label>
+          <select class="f-camera">
+            ${[
+              "The camera holds a static shot.",
+              "The camera slowly pushes in with small amplitude.",
+              "The camera slowly pulls out with small amplitude.",
+              "The camera slowly tracks right with small amplitude.",
+              "The camera slowly tracks left with small amplitude."
+            ].map(v=>`<option ${data.camera===v?'selected':''}>${escapeHtml(v)}</option>`).join('')}
+          </select>
+        </div>
+        <div>
+          <label>风格</label>
+          <input class="f-style" value="${escapeHtml(data.style || '')}">
+        </div>
+      </div>
+
+      <div style="margin-top:10px">
+        <label>对白（建议每镜只保留一句）</label>
+        <input class="f-dialogue" value="${escapeHtml(data.dialogue || '')}">
+      </div>
+
+      <div class="shot-grid" style="margin-top:10px">
+        <div>
+          <label>环境音</label>
+          <textarea class="f-soundscape">${escapeHtml(data.soundscape || '')}</textarea>
+        </div>
+        <div>
+          <label>非画内音乐</label>
+          <textarea class="f-music">${escapeHtml(data.music || '')}</textarea>
+        </div>
+      </div>
+
+      <div style="margin-top:10px">
+        <label>源文本（参考）</label>
+        <textarea class="f-sourceText">${escapeHtml(data.sourceText || '')}</textarea>
+      </div>
+    </div>
+  </div>`;
+}
+
+function createShotCard(data){
+  shotCounter += 1;
+  shotList.insertAdjacentHTML("beforeend", cardTemplate(data, shotCounter));
+  bindCardEvents(shotList.lastElementChild);
+  updateAnalysis();
+}
+
+function getCardData(card){
+  if(!card) return null;
+  return {
+    shotId: card.dataset.shotId,
+    title: clean(card.querySelector(".f-title").value),
+    mode: clean(card.querySelector(".f-mode").value),
+    duration: clean(card.querySelector(".f-duration").value),
+    charName: clean(card.querySelector(".f-charName").value),
+    subjectId: clean(card.querySelector(".f-subjectId").value),
+    speakerId: clean(card.querySelector(".f-speakerId").value),
+    referenceDesc: clean(card.querySelector(".f-referenceDesc").value),
+    voice: clean(card.querySelector(".f-voice").value),
+    scene: clean(card.querySelector(".f-scene").value),
+    shotSize: clean(card.querySelector(".f-shotSize").value),
+    initial: clean(card.querySelector(".f-initial").value),
+    action: clean(card.querySelector(".f-action").value),
+    result: clean(card.querySelector(".f-result").value),
+    camera: clean(card.querySelector(".f-camera").value),
+    style: clean(card.querySelector(".f-style").value),
+    dialogue: clean(card.querySelector(".f-dialogue").value),
+    soundscape: clean(card.querySelector(".f-soundscape").value),
+    music: clean(card.querySelector(".f-music").value),
+    sourceText: clean(card.querySelector(".f-sourceText").value)
+  };
+}
+
+function buildPrompt(data){
+  const subject = `<Subject ${data.subjectId || '1'}>`;
+  const speaker = `S${data.speakerId || '1'}`;
+  const name = capitalizeName(data.charName || "Character");
+  const style = data.style || "Live-action, cinematic.";
+  const scene = data.scene || "the scene";
+  const shotSize = data.shotSize || "medium close-up";
+  const initial = data.initial || "";
+  const action = data.action || "";
+  const result = data.result || "";
+  const camera = data.camera || "The camera holds a static shot.";
+  const dialogue = data.dialogue || "";
+  const voice = data.voice || "natural Mandarin voice";
+  const sound = data.soundscape || "Natural scene ambience continues underneath the dialogue.";
+  const music = data.music || "N/A";
+  const subRule = subtitleConstraint();
+
+  let lines = [];
+
+  if(data.mode === "i2va"){
+    lines.push(`For the target video, at 0.00 seconds into the target video, <Picture 1> (from [Shot 1]) is fully referenced.`, ``);
+    lines.push(`integrated_multimodal_description:`, ``);
+    lines.push(`[Shot 1] ${style} A ${shotSize} shows ${name} in ${scene}.`);
+    if(subRule) lines.push(subRule);
+    if(initial) lines.push(initial);
+    if(action) lines.push(action);
+    if(camera) lines.push(camera);
+    if(dialogue){
+      lines.push(`${name} (${speaker}), speaking in a ${voice}, says: <d>[Chinese] ${dialogue}</d>`);
+    }
+    if(result) lines.push(result);
+    lines.push(``, `overall_soundscape:`, ``, sound, ``, `non_diegetic_music:`, ``, music);
+    return lines.join("\n");
+  }
+
+  if(data.mode === "t2va"){
+    lines.push(`integrated_multimodal_description:`, ``);
+    lines.push(`[Shot 1] ${style} A ${shotSize} shows ${name} in ${scene}.`);
+    if(subRule) lines.push(subRule);
+    if(initial) lines.push(initial);
+    if(action) lines.push(action);
+    if(camera) lines.push(camera);
+    if(dialogue){
+      lines.push(`${name} (${speaker}), speaking in a ${voice}, says: <d>[Chinese] ${dialogue}</d>`);
+    }
+    if(result) lines.push(result);
+    lines.push(``, `overall_soundscape:`, ``, sound, ``, `non_diegetic_music:`, ``, music);
+    return lines.join("\n");
+  }
+
+  lines.push(`subject_definitions:`, ``);
+  if(data.charName){
+    lines.push(`${subject} is ${name}, ${data.referenceDesc || 'using the exact character appearance from the supplied reference image'}.`, ``);
+  } else {
+    lines.push(`${subject} is the main visible subject in the shot, ${data.referenceDesc || 'using the supplied scene or visual reference when available'}.`, ``);
+  }
+  lines.push(`summary:`, ``);
+  lines.push(`[reference generation] A realistic live-action Chinese drama shot featuring ${subject}.`, ``);
+  lines.push(`retention_analysis:`, ``);
+  lines.push(`${subject}: fully_preserved - preserve the referenced visual identity and the established appearance in the shot.`, ``);
+  lines.push(`detailed_description:`, ``);
+  lines.push(style, ``);
+  if(subRule) lines.push(subRule, ``);
+  lines.push(`[Shot 1] ${subject}${data.charName ? ` (${speaker})` : ``} is shown in a ${shotSize} in ${scene}.`);
+  if(initial) lines.push(initial);
+  if(action) lines.push(action);
+  if(camera) lines.push(camera);
+  if(dialogue){
+    lines.push(`${subject} (${speaker}), speaking in a ${voice}, says: <d>[Chinese] ${dialogue}</d>`);
+  }
+  if(result) lines.push(result);
+  lines.push(``, `overall_soundscape:`, ``, sound, ``, `non_diegetic_music:`, ``, music);
+  return lines.join("\n");
+}
+
+function bindCardEvents(card){
+  card.querySelector(".btn-delete").addEventListener("click", ()=>{
+    card.remove();
+    reindexShots();
+    updateAnalysis();
+    setStatus("已删除镜头");
+  });
+
+  card.querySelector(".btn-duplicate").addEventListener("click", ()=>{
+    const data = getCardData(card);
+    data.title = data.title ? data.title + "（复制）" : "复制镜头";
+    createShotCard(data);
+    setStatus("已复制镜头");
+  });
+
+  card.querySelector(".btn-generate").addEventListener("click", ()=>{
+    const data = getCardData(card);
+    activeShotId = data.shotId;
+    singleOutput.value = buildPrompt(data);
+    setStatus(`已生成镜头 ${data.shotId} Prompt`);
+  });
+
+  [...card.querySelectorAll("input,textarea,select")].forEach(el=>{
+    el.addEventListener("input", ()=>{
+      const titleEl = card.querySelector(".shot-title");
+      const inputTitle = clean(card.querySelector(".f-title").value) || `镜头 ${card.dataset.shotId}`;
+      titleEl.textContent = inputTitle;
+      updateAnalysis();
+    });
+  });
+}
+
+function reindexShots(){
+  const cards = [...document.querySelectorAll(".shot-card")];
+  shotCounter = 0;
+  cards.forEach(card=>{
+    shotCounter += 1;
+    card.dataset.shotId = shotCounter;
+    card.querySelector(".shot-index").textContent = shotCounter;
+  });
+}
+
+function addEmptyShot(){
+  createShotCard({
+    title:"新镜头",
+    mode:clean($("globalMode").value),
+    duration:clean($("globalDuration").value),
+    charName:"",
+    subjectId:"1",
+    speakerId:"1",
+    referenceDesc:"using the exact character appearance from the supplied reference image",
+    voice:clean($("globalVoice").value),
+    scene:clean($("globalScene").value),
+    shotSize:clean($("globalShotSize").value),
+    initial:"",
+    action:"",
+    result:"",
+    camera:clean($("globalCamera").value),
+    style:clean($("globalStyle").value),
+    dialogue:"",
+    soundscape:clean($("globalSound").value),
+    music:clean($("globalMusic").value),
+    sourceText:""
+  });
+}
+
+function updateAnalysis(){
+  const cards = [...document.querySelectorAll(".shot-card")];
+  const analysisBox = $("analysisBox");
+  let total = cards.length;
+  let withDialogue = 0;
+  let longDialogue = 0;
+  let emptyRole = 0;
+  let multiSentenceDialogue = 0;
+
+  cards.forEach(card=>{
+    const d = getCardData(card);
+    if(d.dialogue) withDialogue++;
+    if(d.dialogue && d.dialogue.length > 18) longDialogue++;
+    if(!d.charName && d.dialogue) emptyRole++;
+    if(d.dialogue && /[。！？!?].+[。！？!?]/.test(d.dialogue)) multiSentenceDialogue++;
+  });
+
+  analysisBox.innerHTML = `
+    <div>镜头总数</div><div>${total}</div>
+    <div>含对白镜头</div><div>${withDialogue}</div>
+    <div>对白偏长镜头（>18字）</div><div>${longDialogue}</div>
+    <div>未填写角色名但有对白</div><div>${emptyRole}</div>
+    <div>一句对白包含多句信息</div><div>${multiSentenceDialogue}</div>
+  `;
+}
+
+function collectProjectData(){
+  return {
+    meta: {
+      projectName: clean($("projectName").value),
+      globalMode: clean($("globalMode").value),
+      globalDuration: clean($("globalDuration").value),
+      globalStyle: clean($("globalStyle").value),
+      globalSound: clean($("globalSound").value),
+      globalMusic: clean($("globalMusic").value),
+      globalSubtitlePolicy: clean($("globalSubtitlePolicy").value),
+      globalCamera: clean($("globalCamera").value),
+      globalScene: clean($("globalScene").value),
+      globalShotSize: clean($("globalShotSize").value),
+      globalVoice: clean($("globalVoice").value),
+      sourceScript: $("sourceScript").value
+    },
+    shots: [...document.querySelectorAll(".shot-card")].map(getCardData)
+  };
+}
+
+function loadProjectData(project){
+  if(!project) return;
+  const meta = project.meta || {};
+  if(meta.projectName != null) $("projectName").value = meta.projectName;
+  if(meta.globalMode != null) $("globalMode").value = meta.globalMode;
+  if(meta.globalDuration != null) $("globalDuration").value = meta.globalDuration;
+  if(meta.globalStyle != null) $("globalStyle").value = meta.globalStyle;
+  if(meta.globalSound != null) $("globalSound").value = meta.globalSound;
+  if(meta.globalMusic != null) $("globalMusic").value = meta.globalMusic;
+  if(meta.globalSubtitlePolicy != null) $("globalSubtitlePolicy").value = meta.globalSubtitlePolicy;
+  if(meta.globalCamera != null) $("globalCamera").value = meta.globalCamera;
+  if(meta.globalScene != null) $("globalScene").value = meta.globalScene;
+  if(meta.globalShotSize != null) $("globalShotSize").value = meta.globalShotSize;
+  if(meta.globalVoice != null) $("globalVoice").value = meta.globalVoice;
+  if(meta.sourceScript != null) $("sourceScript").value = meta.sourceScript;
+
+  shotList.innerHTML = "";
+  shotCounter = 0;
+  (project.shots || []).forEach(s=>createShotCard(s));
+  updateAnalysis();
+}
+
+function downloadText(filename, text){
+  const blob = new Blob([text], {type:"text/plain;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(a.href);
+}
+
+async function copyText(text){
+  if(!text){ setStatus("没有可复制的内容"); return; }
+  try{
+    await navigator.clipboard.writeText(text);
+    setStatus("已复制到剪贴板");
+  }catch(e){
+    setStatus("复制失败，请手动复制");
+  }
+}
+
+/* Events */
+$("loadExampleBtn").addEventListener("click", ()=>{
+  $("sourceScript").value = EXAMPLE_TEXT;
+  setStatus("已载入示例");
+});
+
+$("clearSourceBtn").addEventListener("click", ()=>{
+  $("sourceScript").value = "";
+  setStatus("原始文本已清空");
+});
+
+$("parseBtn").addEventListener("click", ()=>{
+  const source = clean($("sourceScript").value);
+  if(!source){
+    setStatus("请先粘贴剧本文本");
+    return;
+  }
+  const blocks = parseScriptBlocks(source);
+  const shots = transformBlocksToShots(blocks);
+  shotList.innerHTML = "";
+  shotCounter = 0;
+  shots.forEach(s=>createShotCard(s));
+  reindexShots();
+  updateAnalysis();
+  setStatus(`已自动拆分 ${shots.length} 个建议镜头`);
+});
+
+$("addShotBtn").addEventListener("click", ()=>{
+  addEmptyShot();
+  setStatus("已新增镜头");
+});
+
+$("reindexBtn").addEventListener("click", ()=>{
+  reindexShots();
+  setStatus("已重排镜号");
+});
+
+$("clearShotsBtn").addEventListener("click", ()=>{
+  if(!confirm("确定清空全部镜头吗？")) return;
+  shotList.innerHTML = "";
+  shotCounter = 0;
+  singleOutput.value = "";
+  allOutput.value = "";
+  updateAnalysis();
+  setStatus("已清空全部镜头");
+});
+
+$("generateAllBtn").addEventListener("click", ()=>{
+  const cards = [...document.querySelectorAll(".shot-card")];
+  if(!cards.length){
+    setStatus("没有可生成的镜头");
+    return;
+  }
+  const texts = cards.map((card, idx)=>{
+    const data = getCardData(card);
+    return `# 镜头 ${idx+1}｜${data.title || "未命名镜头"}\n\n` + buildPrompt(data);
+  });
+  allOutput.value = texts.join("\n\n------------------------------\n\n");
+  setStatus(`已生成全部 ${cards.length} 个镜头 Prompt`);
+});
+
+$("copySingleBtn").addEventListener("click", ()=>copyText(singleOutput.value));
+$("copyAllBtn").addEventListener("click", ()=>copyText(allOutput.value));
+
+$("downloadSingleBtn").addEventListener("click", ()=>{
+  if(!singleOutput.value){ setStatus("没有可下载的当前镜头 Prompt"); return; }
+  downloadText("H3_当前镜头_Prompt.txt", singleOutput.value);
+  setStatus("当前镜头 Prompt 已下载");
+});
+
+$("downloadAllBtn").addEventListener("click", ()=>{
+  if(!allOutput.value){ setStatus("没有可下载的合集 Prompt"); return; }
+  downloadText("H3_全部镜头_Prompt_合集.txt", allOutput.value);
+  setStatus("合集 Prompt 已下载");
+});
+
+$("clearSingleBtn").addEventListener("click", ()=>{
+  singleOutput.value = "";
+  setStatus("当前镜头输出已清空");
+});
+
+$("clearAllBtn").addEventListener("click", ()=>{
+  allOutput.value = "";
+  setStatus("合集输出已清空");
+});
+
+$("exportJsonBtn").addEventListener("click", ()=>{
+  const data = collectProjectData();
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json;charset=utf-8"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = (clean($("projectName").value) || "H3项目") + "_project.json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(a.href);
+  setStatus("项目 JSON 已导出");
+});
+
+$("importJsonBtn").addEventListener("click", ()=>{
+  $("jsonFileInput").click();
+});
+
+$("jsonFileInput").addEventListener("change", (e)=>{
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(){
+    try{
+      const data = JSON.parse(reader.result);
+      loadProjectData(data);
+      setStatus("项目 JSON 已导入");
+    }catch(err){
+      setStatus("JSON 导入失败，请检查文件格式");
+    }
+  };
+  reader.readAsText(file, "utf-8");
+});
+
+$("loadExampleBtn").click();
+
+})();
+</script>
+</body>
+</html>

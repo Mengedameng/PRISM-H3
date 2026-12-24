@@ -1,0 +1,18 @@
+[Unit]
+Description=Start all PRISM H3 lanes sequentially
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Environment=PRISM_CONFIG_ROOT=__CONFIG_ROOT__
+ExecStart=__INSTALL_ROOT__/bin/start-all-staggered.sh
+ExecStop=__INSTALL_ROOT__/bin/stop-all.sh
+RemainAfterExit=yes
+Restart=no
+TimeoutStartSec=infinity
+TimeoutStopSec=180
+
+[Install]
+WantedBy=multi-user.target
+

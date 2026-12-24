@@ -1,0 +1,266 @@
+{
+  "schema_version": "prism-h3-release-pointers-v1",
+  "updated_at": "2026-09-15T16:20:00+08:00",
+  "recorded_project_root": "E:\\ChatGPT\\minimax",
+  "source_of_truth": [
+    ".ai-pm/CURRENT_RELEASE_POINTERS.json",
+    ".ai-pm/PROJECT_STATE.md",
+    ".ai-pm/TEST_LOG.md",
+    ".ai-pm/CHANGELOG.md"
+  ],
+  "baseline": {
+    "branch": "codex/source-baseline-0.4.39",
+    "commit": "64fdd834bbe462ea7622118a2475986ef3fec936",
+    "source_version": "0.4.47",
+    "verification": {
+      "npm_test": "83/83 passed",
+      "standalone": "passed on isolated localhost"
+    }
+  },
+  "lanes": [
+    {
+      "id": "source_mainline",
+      "label": "前端源码主线",
+      "version": "0.4.47",
+      "status": "current_source",
+      "path": ".",
+      "validation_level": "83/83 tests and production/standalone passed; TE UI/workflow removed; historical records remain readable",
+      "evidence_paths": [
+        "package.json",
+        ".ai-pm/TEST_LOG.md",
+        ".ai-pm/sessions/2026-09-15-comfy035-upgrade.md"
+      ],
+      "artifacts": []
+    },
+    {
+      "id": "frontend_candidate",
+      "label": "Windows 前端当前候选",
+      "version": "0.4.47+comfy0.35.0",
+      "status": "validated_delta_installed_locally",
+      "path": "deliverables/PRISM-H3_ComfyUI-0.35.0_升级候选_2026-09-15",
+      "validation_level": "Hash-locked delta installed locally; 83 tests, isolated generation and formal startup checks passed; not a full installer",
+      "evidence_paths": [
+        ".ai-pm/sessions/2026-09-15-comfy035-upgrade.md"
+      ],
+      "artifacts": [
+        {
+          "label": "upgrade manifest",
+          "path_type": "absolute",
+          "path": "E:\\ChatGPT\\minimax\\deliverables\\PRISM-H3_ComfyUI-0.35.0_升级候选_2026-09-15\\manifest.json",
+          "size_bytes": 2778853,
+          "sha256": "970C16CE93A327B1C86CDBE394D2ADE777CD6B58F57664E69093C17A6FAE28EE"
+        },
+        {
+          "label": "verified upgrade and rollback script",
+          "path_type": "absolute",
+          "path": "E:\\ChatGPT\\minimax\\deliverables\\PRISM-H3_ComfyUI-0.35.0_升级候选_2026-09-15\\Apply-Upgrade.ps1",
+          "size_bytes": 9618,
+          "sha256": "2FC01C562ECB01B67EECB989DAA70F8267B0223617BB734221AD42B8B1EB6940"
+        },
+        {
+          "label": "verified upgrade ZIP",
+          "path_type": "absolute",
+          "path": "E:\\ChatGPT\\minimax\\deliverables\\PRISM-H3_ComfyUI-0.35.zip",
+          "size_bytes": 159630607,
+          "sha256": "4A11FA7C126CD468AD9CC2A2FEDFE0C6A494C8A85396555079C5BACF141CE32C"
+        }
+      ]
+    },
+    {
+      "id": "local_installed",
+      "label": "本机正式安装前端",
+      "version": "0.4.47+comfy0.35.0",
+      "status": "current_local_install",
+      "path": "E:\\Apps\\PRISM H3 控制台",
+      "validation_level": "9063 installed file hashes verified; formal ComfyUI 0.35.0 API and client HTTP 200; Spectrum/Turbo present, TE absent; seven client JSON files unchanged; three isolated short generation routes passed",
+      "evidence_paths": [
+        ".ai-pm/PROJECT_STATE.md",
+        ".ai-pm/TEST_LOG.md",
+        ".ai-pm/sessions/2026-08-23-autodrama-local-integration-bridge.md",
+        ".ai-pm/sessions/2026-08-25-autodrama-history-registration-hotfix.md",
+        ".ai-pm/sessions/2026-09-01-local-long-video-reference-controls.md",
+        ".ai-pm/sessions/2026-09-01-long-video-status-race-recovery.md",
+        ".ai-pm/sessions/2026-09-02-long-video-project-history.md",
+        ".ai-pm/sessions/2026-09-02-queue-drag-motion.md",
+        ".ai-pm/sessions/2026-09-02-te-speed-native-integration.md",
+        ".ai-pm/sessions/2026-09-15-comfy035-upgrade.md"
+      ],
+      "artifacts": [
+        {
+          "label": "installed executable",
+          "path_type": "absolute",
+          "path": "E:\\Apps\\PRISM H3 控制台\\PRISM H3 控制台.exe",
+          "size_bytes": 225442304,
+          "sha256": "35AC265B37C1EA9E074B61BCCE213CA57A4FD056055F077F13D647E72A5CDDFD"
+        },
+        {
+          "label": "installed Electron shell",
+          "path_type": "absolute",
+          "path": "E:\\Apps\\PRISM H3 控制台\\resources\\app.asar",
+          "size_bytes": 17762035,
+          "sha256": "518F96166ED2FD0C57DC744CB1C4920DC931CA4EF2AC208CAE5518122A2D6A1B"
+        },
+        {
+          "label": "installed ComfyUI version",
+          "path_type": "absolute",
+          "path": "E:\\AI\\ComfyUI-H3\\ComfyUI\\comfyui_version.py",
+          "size_bytes": 128,
+          "sha256": "17464FD982310D4C7D468D7731E102F6E677E7F8525CABF57156375A140B8546"
+        },
+        {
+          "label": "installed official H3 core",
+          "path_type": "absolute",
+          "path": "E:\\AI\\ComfyUI-H3\\ComfyUI\\comfy\\ldm\\minimax\\model.py",
+          "size_bytes": 41348,
+          "sha256": "338FB8E2251A95A6AE9D4C373245C6EB7F3789102647D7C252132204528D9590"
+        },
+        {
+          "label": "installed Spectrum adapter",
+          "path_type": "absolute",
+          "path": "E:\\AI\\ComfyUI-H3\\ComfyUI\\custom_nodes\\ComfyUI-Spectrum-MiniMax-H3\\comfyui_spectrum_h3\\minimax_h3.py",
+          "size_bytes": 21919,
+          "sha256": "463050BB64F9858DCF6D23F5BA78E1D1FFF1A6FECF9280944621B77C4DF5E103"
+        },
+        {
+          "label": "installed manual",
+          "path_type": "absolute",
+          "path": "E:\\Apps\\PRISM H3 控制台\\resources\\docs\\PRISM-H3-控制台操作手册.pdf",
+          "size_bytes": 5592549,
+          "sha256": "2F966A9261C17128D96333338AF32CCF01BF41EF97EDEF4CA104ACA89C6DB8A7"
+        },
+        {
+          "label": "installed client page",
+          "path_type": "absolute",
+          "path": "E:\\Apps\\PRISM H3 控制台\\resources\\app-dist\\client\\_next\\static\\chunks\\page-NAO-fh_5.js",
+          "size_bytes": 182524,
+          "sha256": "F36F78107DEB652A1A340B8FADC89314C6ADADCA86E9A3551E1D71D4532F0C3F"
+        }
+      ]
+    },
+    {
+      "id": "windows_directory_package",
+      "label": "Windows 保留目录包",
+      "version": "0.4.47",
+      "status": "retained_previous_delivery",
+      "path": "release/win-unpacked",
+      "validation_level": "retained 0.4.46 installer and current 0.4.47 unpacked directory hashes verified; install-root FL2VA/Ref2VA switch and restore tools are present; retained prior delivery, does not include the 2026-09-15 ComfyUI 0.35.0 upgrade",
+      "evidence_paths": [
+        ".ai-pm/PROJECT_STATE.md"
+      ],
+      "artifacts": [
+        {
+          "label": "0.4.46 NSIS installer",
+          "path_type": "project-relative",
+          "path": "release/PRISM-H3-Console-Setup-0.4.46.exe",
+          "size_bytes": 112868601,
+          "sha256": "6497CF6BB44CD7A4E6D1A89F48CCB1C98BC2FFA05B6260F8B4CDD5EB219841EB"
+        },
+        {
+          "label": "0.4.47 unpacked executable",
+          "path_type": "project-relative",
+          "path": "release/win-unpacked/PRISM H3 控制台.exe",
+          "size_bytes": 225442304,
+          "sha256": "2446553A3E41CD2223C291D13156EDCC71D5AD7E73B94716FB7D27EA671CD091"
+        },
+        {
+          "label": "0.4.47 unpacked app.asar",
+          "path_type": "project-relative",
+          "path": "release/win-unpacked/resources/app.asar",
+          "size_bytes": 17762462,
+          "sha256": "5258E0A26EC6603930669F168F546F16EB66FF6C3173E98D9837E616E59AE54C"
+        },
+        {
+          "label": "install-root dual main-model switcher",
+          "path_type": "project-relative",
+          "path": "release/win-unpacked/模型切换工具/Switch-PRISMH3MainModel.ps1",
+          "size_bytes": 14786,
+          "sha256": "D5C6A23084EF4B5D14D516D16E5FBCF1E813EC2813061DB8667BA18FABACA099"
+        }
+      ]
+    },
+    {
+      "id": "client_installer",
+      "label": "Windows 客户端单安装器交付候选",
+      "version": "0.4.47 / 2026-09-04 v09",
+      "status": "retained_previous_delivery",
+      "path": "deliverables/PRISM-H3_客户端安装器_2026-09-04_v09_交付候选",
+      "validation_level": "78/78 source tests, isolated standalone, NSIS build, packaged switcher inspection and independent FL2VA/Ref2VA fixture switching and rollback passed; customer installation, real checkpoint loading and generation remain unverified; retained prior delivery, does not include the 2026-09-15 ComfyUI 0.35.0 upgrade",
+      "evidence_paths": [
+        ".ai-pm/TEST_LOG.md",
+        ".ai-pm/sessions/2026-09-04-dual-main-model-switcher-installer.md"
+      ],
+      "artifacts": [
+        {
+          "label": "0.4.47 dual main-model switcher NSIS installer",
+          "path_type": "project-relative",
+          "path": "deliverables/PRISM-H3_客户端安装器_2026-09-04_v09_交付候选/PRISM-H3_客户端安装器_0.4.47_2026-09-04_v09_交付候选.exe",
+          "size_bytes": 170614905,
+          "sha256": "D56B0E93D5D494EF927105DC652F8EE46638E6C1838B737574A89B459674FA7E"
+        }
+      ]
+    },
+    {
+      "id": "unified_windows_delivery",
+      "label": "Unified Windows 当前安装器候选",
+      "version": "v14 v29",
+      "status": "retained_previous_delivery",
+      "path": "packaging/交付/PRISM-H3_Unified安装器_2026-09-08_v29_二采安装候选",
+      "validation_level": "v28 baseline retained; second-pass required for all profiles; actual component install and repeat skip passed for 8gb, 12gb, auto8, auto12; 13 payload hashes, existing receipts and project preservation, TE core matrix and final ZIP reverse hashes passed; customer backend loading and generation remain unverified; retained prior delivery, does not include the 2026-09-15 ComfyUI 0.35.0 upgrade",
+      "evidence_paths": [
+        ".ai-pm/PROJECT_STATE.md",
+        ".ai-pm/sessions/2026-09-08-unified-v29-secondpass.md"
+      ],
+      "artifacts": [
+        {
+          "label": "Unified v14 v29 all-profile second-pass installer",
+          "path_type": "project-relative",
+          "path": "packaging/交付/PRISM-H3_Unified安装器_2026-09-08_v29_二采安装候选/PRISM-H3_Unified一键安装与更新器_2026-09-08_v29.zip",
+          "size_bytes": 235514826,
+          "sha256": "DCDD6A82037E9393A39DC0D98D071EA6B6087C447AEB2A9DAD00DC1ABCCE6C5C"
+        },
+        {
+          "label": "Herrgotts H3 Infinite v1.2.1 optional-anchor component v02",
+          "path_type": "project-relative",
+          "path": "packaging/交付/PRISM-H3_Unified安装器与Herrgotts组件_2026-09-04_v28_交付候选/10_Herrgotts长视频组件/PRISM-H3_Unified-Herrgotts-H3-Infinite-v1.2.1_2026-09-04_v02_optional-anchors.7z",
+          "size_bytes": 63757,
+          "sha256": "229E08E1A54A3A3854ADD16921141D9713C1EDBB522B829C3D809360DC6790AA"
+        },
+        {
+          "label": "Existing BF16 second-pass component",
+          "path_type": "project-relative",
+          "path": "packaging/交付/822-v23-个人二采全档位必装-validated/云盘手动更新文件/长期复用组件/12_H3二采BF16个人自用组件/PRISM-H3_Unified-H3SecondPass-BF16_2026-08-22_personal-v01.7z",
+          "size_bytes": 699672263,
+          "sha256": "DF103492A966A7D0258E0AC9B67C117A1579EB310C8E2E156477CC5775D07E54"
+        }
+      ]
+    },
+    {
+      "id": "cloud_poc",
+      "label": "优云智算云端 POC",
+      "version": "0.4.30-cloud-v05",
+      "status": "current_cloud_poc",
+      "path": "deploy/compshare-poc",
+      "validation_level": "Youyun instance has real POC evidence; RunningHub has not been deployed",
+      "evidence_paths": [
+        ".ai-pm/sessions/2026-08-15-compshare-cloud-v05-conversation-handoff.md",
+        "deploy/compshare-poc/README.md"
+      ],
+      "artifacts": [
+        {
+          "label": "cloud v05 deployment archive",
+          "path_type": "project-relative",
+          "path": "deploy/compshare-poc/artifacts/prism-h3-cloud-v05-20260815.tgz",
+          "size_bytes": 8162499,
+          "sha256": "C30354F3BC5813A42FC27555375EA3D422F8696EC851E3E9116D1BE8800DD6BB"
+        }
+      ]
+    }
+  ],
+  "promotion_rules": [
+    "Do not infer current status from filename, version number or modification time.",
+    "A candidate does not become the installed version or current delivery automatically.",
+    "Update this manifest only after the corresponding evidence is recorded.",
+    "Stop if a pointed artifact is missing, has a different size or fails SHA-256 verification.",
+    "Never overwrite a retained candidate or delivered package when promoting a new version."
+  ]
+}
