@@ -4,13 +4,18 @@
 
 ## 快速下载安装（普通用户）
 
-请前往本仓库的 **Releases** 页面按需下载：
+请前往本仓库的 **[Releases 页面](https://github.com/Mengedameng/PRISM-H3/releases/tag/v0.4.47)** 下载原生 MiniMax H3 工作台客户端（免授权即用），并查看 **[完整下载与安装指南](docs/DOWNLOAD_AND_INSTALL.md)**：
 
 - **`PRISM-H3-Console-Setup-0.4.47.exe`**：Windows 安装程序，双击选择目录即可安装并生成桌面快捷方式。
 - **`PRISM-H3-Console-Portable-0.4.47.zip`**：绿色便携版，解压后双击 `PRISM H3 控制台.exe` 即可运行。
-- **`PRISM-H3_Unified-OpenSource-Installer-v0.4.47.zip`**：一键安装与更新器（内置免授权客户端，配合另外分发的 ComfyUI H3 组件包自动部署到指定盘符）。
+- **`PRISM-H3_Unified-OpenSource-Installer-v0.4.47.zip`**：一键安装与更新器（内置免授权客户端，配合网盘组件包自动部署到指定盘符）。
 
-> **说明**：客户端安装包不包含约 70 GB 的 ComfyUI H3 运行时与模型权重（超过 GitHub 单文件 2 GB 限制）。实际视频生成需另行准备 ComfyUI H3 后端、对应节点和模型（默认连接 `http://127.0.0.1:8188`），并确保 NVIDIA 显卡驱动版本 ≥ **R580**（用于 CUDA 13.0）。
+### 大模型与组件包网盘下载（约 70 GB）
+
+- **网盘平台**：百度网盘（文件夹：`PRISM-H3_开源免授权版_v0.4.47`）
+- **分享链接**：https://pan.baidu.com/s/1oZOT1cC2Lc8Lodl0ysHjwg?pwd=MEG6
+- **提取码**：`MEG6`
+- **说明**：包含 `长期复用组件/` 全部 12 个模型/运行时组件、免授权一键安装与更新器及配套安装说明；超过 GitHub 单文件 2 GB 限制，因此通过百度网盘分发。实际视频生成默认连接 `http://127.0.0.1:8188`，并要求 NVIDIA 显卡驱动版本 ≥ **R580**（用于 CUDA 13.0）。
 
 ## 源码说明
 
